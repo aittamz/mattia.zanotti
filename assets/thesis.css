@@ -89,3 +89,14 @@
 .thesis-evidence b { color: var(--orange); font-size: clamp(1.65rem, 4vw, 3.2rem); line-height: 1; }
 .thesis-evidence span { color: var(--paper); font-size: clamp(.75rem, 1.4vw, .95rem); }
 .thesis-evidence a:hover span { text-decoration: underline; }
+
+/* Contesto e materiali hanno la stessa sequenza di lettura su ogni schermo. */
+.thesis-case-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr); gap: clamp(1rem, 3vw, 2.4rem); align-items: start; margin-top: 1.2rem; }
+.thesis-context { border-left: 2px solid var(--orange); padding: .8rem 1rem; background: #1b1b16; }
+.thesis-context h4 { margin: 0 0 .45rem; color: var(--orange); }
+.thesis-context p { margin: 0; }
+.thesis-case-data { min-width: 0; }
+.thesis-method a { display: inline-block; margin-top: .5rem; }
+@media (max-width: 760px) {
+  .thesis-case-layout { grid-template-columns: minmax(0, 1fr); }
+}

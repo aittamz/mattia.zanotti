@@ -4,6 +4,7 @@
  */
 import { mountSpotifyNetworks, renderNetworks } from "./thesis-networks.mjs?v=2";
 import { renderSanremoComparison } from "./thesis-comparison.mjs?v=1";
+import { renderChapterSummary, renderToolbox } from "./thesis-context.mjs?v=1";
 
 // Fissa le revisioni: Sanremo conserva il riferimento bibliografico del capitolo 6.
 const repository = "https://github.com/aittamz/INTERMEDIALITA_METODI_DIGITALI_IMMAGINARI_MUSICALI";
@@ -171,6 +172,10 @@ export function renderThesis(lang) {
       </div>
       ${sections.map(({id, title, ref, description, tables: keys = [], links, image, note, jump}) => `<section class="thesis-case" id="${id}">
         <p class="thesis-meta">${t(ref)}</p><h3>${t(title)}</h3><p>${t(description)}</p>
+        <!-- Su desktop il sunto resta accanto ai materiali; su mobile li precede. -->
+        <div class="thesis-case-layout">
+          ${renderChapterSummary(id, lang)}
+          <div class="thesis-case-data">
         ${jump ? `<p><a href="#casi">${t(jump)}</a></p>` : ""}
         ${keys.map((key) => `<details class="thesis-dataset" data-thesis-table="${key}">
           <summary>${t(tables[key][0])}</summary><div class="thesis-table-content"></div>
@@ -182,17 +187,11 @@ export function renderThesis(lang) {
         </details>` : ""}
         <ul class="thesis-links">${links.map(([it, en, href]) => `<li><a href="${href}">${t([it, en])} ↗</a></li>`).join("")}</ul>
         ${note ? `<p class="thesis-note">${t(note)}</p>` : ""}
+          </div>
+        </div>
       </section>`).join("")}
     </section>
-    <section class="thesis-case" id="metodo">
-      <h2>${t(["Come sono stati raccolti i dati", "How the data were collected"])}</h2>
-      <p>${t(["Il capitolo 4 descrive strumenti e criteri di raccolta. I casi mettono in relazione tracce diverse, ciascuna legata a una piattaforma e a un momento preciso della ricerca.", "Chapter 4 describes the tools and collection criteria. The case studies bring together different traces, each tied to a platform and to a particular point in the research."])}</p>
-      <dl class="thesis-method">
-        <div><dt>Spotify</dt><dd>${t(["Playlist, tag di genere e associazioni tra artisti rilevate con Spotify Artist Network.", "Playlists, genre tags and artist associations captured with Spotify Artist Network."])}</dd></div>
-        <div><dt>YouTube</dt><dd>${t(["YouTube Data Tools per raccolta e reti di co-commenting. Voyant Tools per il lessico dei commenti.", "YouTube Data Tools for collection and co-commenting networks. Voyant Tools for comment vocabulary."])}</dd></div>
-        <div><dt>TikTok</dt><dd>${t(["Zeeschuimer per raccogliere le tracce. Le reti rappresentano hashtag che compaiono negli stessi post.", "Zeeschuimer for collecting traces. The networks represent hashtags that appear in the same posts."])}</dd></div>
-      </dl>
-    </section>
+    ${renderToolbox(lang)}
     <section class="thesis-case" id="scarica">
       <h2>${t(["Scarica i dati", "Download data"])}</h2>
       <p>${t(["Scarica i dati delle tabelle e degli indici del sito in JSON oppure consulta i file sorgente e i progetti Gephi nell’archivio della tesi.", "Download the data behind the site’s tables and indexes as JSON, or browse source files and Gephi projects in the dissertation archive."])}</p>
