@@ -136,11 +136,27 @@ export function renderThesis(lang) {
           <a href="${thesis}">${t(["Leggi la tesi su IRIS ↗", "Read the dissertation on IRIS ↗"])}</a>
         </div>
       </div>
-      <figure class="thesis-cover">
-        <a href="#italo-disco"><img src="assets/thesis-figures/5.13.webp" alt="${t(["Rete Spotify dei Righeira, suddivisa in tre cluster", "Righeira’s Spotify network, divided into three clusters"])}"></a>
-        <figcaption>${t(["Righeira · rete Spotify, fig. 5.13", "Righeira · Spotify network, fig. 5.13"])}</figcaption>
-      </figure>
+      <!-- Le tre tavole provengono dal PDF. Ogni riquadro rimanda al caso di studio. -->
+      <div class="thesis-cover" aria-label="${t(["Tre figure dalla tesi","Three dissertation figures"])}">
+        <a class="thesis-plate" href="#italo-disco">
+          <img src="assets/thesis-figures/5.14.webp" alt="${t(["Cluster centrale della rete dei Righeira","Central cluster of the Righeira network"])}">
+          <span class="thesis-plate-label"><small>Spotify · ${t(["Fig.","Fig."])} 5.14</small><strong>${t(["I Righeira e l’Italo disco","Righeira and Italo disco"])}</strong><i aria-hidden="true">↘</i></span>
+        </a>
+        <a class="thesis-plate" href="#sanremo">
+          <img src="assets/thesis-figures/6.5.webp" alt="${t(["Rete di co-commenting tra i video ufficiali di Sanremo","Co-commenting network across Sanremo’s official videos"])}">
+          <span class="thesis-plate-label"><small>YouTube · ${t(["Fig.","Fig."])} 6.5</small><strong>${t(["Sanremo, video e commenti","Sanremo, videos and comments"])}</strong><i aria-hidden="true">↘</i></span>
+        </a>
+        <a class="thesis-plate" href="#casi">
+          <img src="assets/thesis-figures/6.34.webp" alt="${t(["Rete dei co-hashtag nei video che riusano il suono di Tuta Gold","Co-hashtag network for videos reusing the Tuta Gold sound"])}">
+          <span class="thesis-plate-label"><small>TikTok · ${t(["Fig.","Fig."])} 6.34</small><strong>${t(["I riusi di «Tuta Gold»","How “Tuta Gold” was reused"])}</strong><i aria-hidden="true">↘</i></span>
+        </a>
+      </div>
     </header>
+    <ul class="thesis-evidence">
+      <li><a href="#dati"><b>5</b><span>${t(["casi di studio","case studies"])}</span></a></li>
+      <li><a href="#sanremo"><b>30</b><span>${t(["brani di Sanremo 2024","Sanremo 2024 entries"])}</span></a></li>
+      <li><a href="#italo-disco"><b>36</b><span>${t(["artisti in comune tra Spotify e italodisco.net","artists shared by Spotify and italodisco.net"])}</span></a></li>
+    </ul>
     <nav class="thesis-index" aria-label="${t(["Indice della pagina", "Page contents"])}">
       <a href="#dati">${t(["Casi di studio", "Case studies"])}</a>
       <a href="#metodo">${t(["Metodo", "Methods"])}</a>

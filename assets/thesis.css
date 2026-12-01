@@ -54,8 +54,6 @@
 .subpage .thesis-page h1 { font-size: clamp(2.85rem, 7vw, 6.7rem); overflow-wrap: normal; }
 .thesis-title { color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.4rem); }
 .thesis-cover { margin: 0; min-width: 0; }
-.thesis-cover figcaption { margin-top: .55rem; color: var(--muted); font-size: .85rem; }
-.thesis-cover img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 .thesis-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 .thesis-actions a { display: inline-block; padding: .65rem .9rem; border: 1px solid var(--orange); text-decoration: none; }
 .thesis-actions a:first-child { color: var(--black); background: var(--orange); }
@@ -71,5 +69,23 @@
 .thesis-citation { margin: 1rem 0 0; padding: 1rem 1.25rem; border-left: 3px solid var(--orange); background: #1b1b16; line-height: 1.6; overflow-wrap: anywhere; }
 @media (max-width: 700px) {
   .thesis-hero { grid-template-columns: minmax(0, 1fr); }
-  .thesis-cover img { max-height: 20rem; object-fit: contain; background: white; }
-}
+  }
+
+/* Tavole originali della tesi: la prima occupa tutta la larghezza,
+   le altre due introducono il passaggio da YouTube a TikTok. */
+.thesis-cover { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+.thesis-plate { display: grid; grid-template-rows: auto 1fr; min-width: 0; background: #1b1b16; border: 1px solid var(--line); text-decoration: none; }
+.thesis-cover .thesis-plate:first-child { grid-column: 1 / -1; }
+.thesis-plate img { width: 100%; aspect-ratio: 1.65; display: block; object-fit: contain; background: #fff; }
+.thesis-plate:first-child img { aspect-ratio: 2.85; }
+.thesis-plate-label { padding: .5rem .65rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .15rem .4rem; }
+.thesis-plate-label small { grid-column: 1 / -1; color: var(--orange); font-size: .73rem; }
+.thesis-plate-label strong { color: var(--paper); line-height: 1.2; font-size: .85rem; }
+.thesis-plate-label i { color: var(--orange); font-style: normal; }
+.thesis-plate:hover, .thesis-plate:focus-visible { border-color: var(--orange); }
+.thesis-evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; padding: 0; margin: 2rem 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.thesis-evidence li + li { border-left: 1px solid var(--line); }
+.thesis-evidence a { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .7rem; padding: .6rem clamp(.35rem, 2vw, 1.25rem); height: 100%; text-decoration: none; }
+.thesis-evidence b { color: var(--orange); font-size: clamp(1.65rem, 4vw, 3.2rem); line-height: 1; }
+.thesis-evidence span { color: var(--paper); font-size: clamp(.75rem, 1.4vw, .95rem); }
+.thesis-evidence a:hover span { text-decoration: underline; }
