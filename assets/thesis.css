@@ -48,3 +48,28 @@
 .thesis-comparison h4 { margin-bottom: .35rem; }
 .thesis-comparison caption { text-align: left; padding: .45rem 0; }
 .thesis-comparison th[scope="row"] { position: static; }
+
+/* Apertura editoriale: la figura di ricerca affianca il titolo su desktop. */
+.thesis-hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 4rem); }
+.subpage .thesis-page h1 { font-size: clamp(2.85rem, 7vw, 6.7rem); overflow-wrap: normal; }
+.thesis-title { color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.4rem); }
+.thesis-cover { margin: 0; min-width: 0; }
+.thesis-cover figcaption { margin-top: .55rem; color: var(--muted); font-size: .85rem; }
+.thesis-cover img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.thesis-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.thesis-actions a { display: inline-block; padding: .65rem .9rem; border: 1px solid var(--orange); text-decoration: none; }
+.thesis-actions a:first-child { color: var(--black); background: var(--orange); }
+.thesis-cards, .thesis-method { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .65rem; margin: 1.2rem 0 2rem; }
+.thesis-cards a, .thesis-method > div { background: #1b1b16; border: 1px solid var(--line); padding: 1rem; }
+.thesis-cards a { display: flex; flex-direction: column; gap: .4rem; text-decoration: none; }
+.thesis-cards a:hover { border-color: var(--orange); }
+.thesis-cards span { color: var(--muted); font-size: .82rem; }
+.thesis-cards strong { color: var(--paper); }
+.thesis-cards i { margin-top: auto; font-style: normal; }
+.thesis-method dt { color: var(--orange); font-weight: bold; }
+.thesis-method dd { margin: .4rem 0 0; line-height: 1.5; }
+.thesis-citation { margin: 1rem 0 0; padding: 1rem 1.25rem; border-left: 3px solid var(--orange); background: #1b1b16; line-height: 1.6; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .thesis-hero { grid-template-columns: minmax(0, 1fr); }
+  .thesis-cover img { max-height: 20rem; object-fit: contain; background: white; }
+}
