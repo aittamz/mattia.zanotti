@@ -4,7 +4,7 @@
  */
 import { mountSpotifyNetworks, renderNetworks } from "./thesis-networks.mjs?v=2";
 import { renderSanremoComparison } from "./thesis-comparison.mjs?v=1";
-import { renderChapterSummary, renderToolbox } from "./thesis-context.mjs?v=1";
+import { renderChapterSummary, renderToolbox } from "./thesis-context.mjs?v=2";
 
 // Fissa le revisioni: Sanremo conserva il riferimento bibliografico del capitolo 6.
 const repository = "https://github.com/aittamz/INTERMEDIALITA_METODI_DIGITALI_IMMAGINARI_MUSICALI";
@@ -133,7 +133,7 @@ export function renderThesis(lang) {
         <p class="thesis-title" lang="it">Processi di piattaformizzazione nella produzione intermediale della popular music: micromaterialità, metodi digitali e immaginari musicali</p>
         <p>${thesisIntro[lang]}</p>
         <div class="thesis-actions">
-          <a href="#dati">${t(["Esplora i dati ↓", "Explore the data ↓"])}</a>
+          <a href="#metodo">${t(["Apri la cassetta degli attrezzi ↓", "Open the toolbox ↓"])}</a>
           <a href="${thesis}">${t(["Leggi la tesi su IRIS ↗", "Read the dissertation on IRIS ↗"])}</a>
         </div>
       </div>
@@ -159,11 +159,13 @@ export function renderThesis(lang) {
       <li><a href="#italo-disco"><b>36</b><span>${t(["artisti in comune tra Spotify e italodisco.net","artists shared by Spotify and italodisco.net"])}</span></a></li>
     </ul>
     <nav class="thesis-index" aria-label="${t(["Indice della pagina", "Page contents"])}">
+      <a href="#metodo">${t(["Cassetta degli attrezzi", "Toolbox"])}</a>
       <a href="#dati">${t(["Casi di studio", "Case studies"])}</a>
-      <a href="#metodo">${t(["Metodo", "Methods"])}</a>
       <a href="#scarica">${t(["Scarica i dati", "Download data"])}</a>
       <a href="#citare">${t(["Come citare", "How to cite"])}</a>
     </nav>
+    <!-- Il metodo introduce i percorsi attraverso i dati. -->
+    ${renderToolbox(lang)}
     <section id="dati" aria-labelledby="titolo-dati">
       <h2 id="titolo-dati">${t(["Esplora i dati", "Explore the data"])}</h2>
       <!-- L'indice rimanda agli ID già usati nei link pubblici della pagina. -->
@@ -191,7 +193,6 @@ export function renderThesis(lang) {
         </div>
       </section>`).join("")}
     </section>
-    ${renderToolbox(lang)}
     <section class="thesis-case" id="scarica">
       <h2>${t(["Scarica i dati", "Download data"])}</h2>
       <p>${t(["Scarica i dati delle tabelle e degli indici del sito in JSON oppure consulta i file sorgente e i progetti Gephi nell’archivio della tesi.", "Download the data behind the site’s tables and indexes as JSON, or browse source files and Gephi projects in the dissertation archive."])}</p>

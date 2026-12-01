@@ -4,7 +4,7 @@
  * Menu e pulsanti sono in assets/labels.mjs.
  * Qui trovi una funzione per ciascuna pagina e i blocchi condivisi.
  */
-import { renderThesis, thesisTitle } from "./thesis.mjs?v=6";
+import { renderThesis, thesisTitle } from "./thesis.mjs?v=7";
 import { labels } from "./labels.mjs?v=6";
 
 export const escape = (value) =>
