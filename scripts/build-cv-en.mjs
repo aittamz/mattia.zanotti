@@ -32,15 +32,15 @@ const months = {
   settembre: "September", ottobre: "October", novembre: "November", dicembre: "December",
 };
 const locations = {
-  Roma: "Rome", Lisbona: "Lisbon", Zurigo: "Zurich", Venezia: "Venice", Torino: "Turin",
+  Roma: "Rome", Lisbona: "Lisbon", Zurigo: "Zurich", Venezia: "Venice", Torino: "Turin", Londra: "London", Milano: "Milan", "Huddersfield, Regno Unito": "Huddersfield, UK",
 };
 html = html.replace(/(<div class="cv-anno">)(.*?)(<\/div>)/g,
   (_, start, value, end) => start + value.replace(/\b[a-z]+(?= 20\d{2})/g, (word) => months[word] || word)
-    .replaceAll("A.A. ", "Academic year ").replace(/<br>([^<]+)/g, (_, city) => "<br>" + (locations[city] || city)) + end);
+    .replaceAll("A.A. ", "Academic year ").replaceAll(" e ", " and ").replaceAll("Progetto ", "Project ").replace(/<br>([^<]+)/g, (_, city) => "<br>" + (locations[city] || city)) + end);
 
 // Bibliographic titles and the names of talks stay in their original language.
 html = html.replace('<html lang="it">', '<html lang="en">')
-  .replace("Curriculum Vitae di Mattia Zanotti — ricercatore, musicologo, docente.", "Mattia Zanotti’s academic CV — musicologist, researcher and lecturer.")
+  .replace("Curriculum Vitae di Mattia Zanotti – ricercatore, musicologo, docente.", "Mattia Zanotti’s academic CV – musicologist, researcher and lecturer.")
   .replace("MUSICOLOGO<br>RICERCATORE", "MUSICOLOGIST<br>RESEARCHER")
   .replace('aria-label="Navigazione principale"', 'aria-label="Main navigation"')
   .replace(" (Hg.),", " (eds.),")
