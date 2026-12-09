@@ -227,3 +227,12 @@ riprendono le due righe del CSV SIAE/Spotify/YouTube già usato per la tabella
 dei trenta brani. Gli Insights del Sound ID hanno un pannello per «La noia»,
 come nel capitolo 6. Le altre figure di reti e tag si modificano in
 `assets/thesis-networks.mjs`.
+
+## CV bilingue
+
+La struttura del CV e i contenuti italiani si modificano in `cv.html`.
+Le traduzioni inglesi si trovano in `content/cv-en.json`, collegate agli ID
+degli elementi italiani. Dopo una modifica, esegui
+`node scripts/build-cv-en.mjs` per rigenerare `cv-en.html`.
+I titoli bibliografici e quelli delle relazioni sono riportati nella lingua
+originale in entrambe le versioni. Il selettore IT/EN usa link diretti.

@@ -4,14 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- ================================================
-    TITOLO E META
-    Il lang="it" nell'html viene aggiornato via JS
-    quando si cambia lingua
-  ================================================ -->
+  <!-- Il CV inglese si genera da questo HTML e da content/cv-en.json. -->
   <title>CV — Mattia Zanotti</title>
   <meta name="description" content="Curriculum Vitae di Mattia Zanotti — ricercatore, musicologo, docente.">
   <meta name="author" content="Mattia Zanotti">
+  <link rel="alternate" hreflang="it" href="https://aittamz.github.io/mattia.zanotti/cv.html">
+  <link rel="alternate" hreflang="en" href="https://aittamz.github.io/mattia.zanotti/cv-en.html">
 
   <!-- ================================================
     FONT — stessi del sito principale
@@ -32,16 +30,15 @@
     <span class="nav-logo" id="nav-logo">MZ // CURRICULUM VITAE</span>
     <div class="nav-right">
       <a href="index.html" class="nav-back" id="nav-back">← Home</a>
-      <!-- Switch lingua — onclick chiama setLang() definito in fondo -->
       <div class="lang-switch">
-        <button class="lang-btn active" id="btn-it" onclick="setLang('it')">IT</button>
+        <a class="lang-btn active" id="btn-it" href="cv.html?lang=it" lang="it" hreflang="it" aria-current="page">IT</a>
         <div class="lang-sep" aria-hidden="true"></div>
-        <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        <a class="lang-btn" id="btn-en" href="cv-en.html" lang="en" hreflang="en">EN</a>
       </div>
     </div>
   </nav>
 
-  <noscript><p>Il CV è disponibile in italiano. Enable JavaScript for the English version.</p></noscript>
+
 
   <!-- ================================================
     HERO
@@ -369,7 +366,7 @@
       <div class="cv-anno">maggio 2024<br>Bologna</div>
       <div>
         <div class="cv-titolo">Micromaterialità della musica digitalizzata: una prospettiva multipiattaforma</div>
-        <div class="cv-ente">XXVIII Incontro dei Dottorati — Il Saggiatore Musicale</div>
+        <div class="cv-ente" id="conf-doctorates">XXVIII Incontro dei Dottorati — Il Saggiatore Musicale</div>
       </div>
     </div>
 
@@ -425,7 +422,7 @@
       <div class="cv-anno">maggio 2022<br>Vienna</div>
       <div>
         <div class="cv-titolo">Similarities and Divergences Between Music Production and TikTok in the Memes Era</div>
-        <div class="cv-ente">TikTok–Music–Cultures — Università di Vienna</div>
+        <div class="cv-ente" id="conf-vienna">TikTok–Music–Cultures — Università di Vienna</div>
       </div>
     </div>
 
@@ -518,7 +515,7 @@
       <div class="cv-anno">luglio 2023<br>Venezia</div>
       <div>
         <div class="cv-titolo" id="fc2-titolo">Levi Campus — Seminari interdisciplinari per dottorandi <span class="cv-tag">borsista</span></div>
-        <div class="cv-ente">Fondazione Ugo e Olga Levi — 40 ore</div>
+        <div class="cv-ente" id="fc2-ente">Fondazione Ugo e Olga Levi — 40 ore</div>
         <div class="cv-desc" id="fc2-desc">Partecipazione in qualità di borsista (borsa di studio per l'intero campus). Coordinatori: Roberto Calabretto (Univ. di Udine) e Massimo Privitera (Univ. di Palermo).</div>
       </div>
     </div>
@@ -527,7 +524,7 @@
       <div class="cv-anno">ottobre 2020<br>online</div>
       <div>
         <div class="cv-titolo" id="fc3-titolo">Winter School: RE/SpaceS — RE/generating Space through Sound <span class="cv-tag">2 crediti</span></div>
-        <div class="cv-ente">Università di Pavia — Coordinatore: Prof. Alessandro Bratus</div>
+        <div class="cv-ente" id="fc3-ente">Università di Pavia — Coordinatore: Prof. Alessandro Bratus</div>
         <div class="cv-desc" id="fc3-desc">Partecipazione attiva con moduli teorici, tutorial pratici, presentazioni artistiche e sessioni Q&A.</div>
       </div>
     </div>
@@ -593,254 +590,13 @@
 
 </div><!-- fine .site-wrapper -->
 
-<!-- ================================================
-  SCRIPT SWITCH LINGUA
-  Come funziona:
-  - L'oggetto `testi` contiene tutte le traduzioni
-  - Ogni chiave corrisponde a un id nell'HTML
-  - setLang(lang) aggiorna tutti gli elementi
-  - La lingua scelta viene salvata in localStorage
-
-  Per aggiungere un testo traducibile:
-  1. Dai un id all'elemento HTML
-  2. Aggiungi la voce in testi.it e testi.en
-  3. Aggiungi la riga in setLang() nella sezione
-     "Aggiorna tutti gli elementi"
-================================================ -->
+<!-- Conserva i vecchi link al CV con ?lang=en. -->
 <script>
-
-const testi = {
-  it: {
-    /* NAV */
-    'nav-logo':    'MZ // CURRICULUM VITAE',
-    'nav-back':    '← Home',
-    /* HERO */
-    'hero-tag':    'Curriculum Vitae — aggiornato 2026',
-    'hero-ruolo':  'Ricercatore postdottorale in musicologia e platform studies.\nDocente universitario a contratto · Università di Ferrara e Parma.\nDottore di ricerca in Scienze del testo letterario e musicale (UniPavia, 2025).',
-    'btn-pdf':     'Stampa / Salva PDF',
-    /* ETICHETTE SEZIONI */
-    'label-formazione':      'Formazione',
-    'label-posizioni':       'Posizioni accademiche',
-    'label-didattica':       'Didattica universitaria',
-    'label-pubblicazioni':   'Pubblicazioni',
-    'label-conferenze':      'Conferenze & presentazioni',
-    'label-affiliazioni':    'Affiliazioni & reti di ricerca',
-    'label-formazione-comp': 'Formazione complementare',
-    'label-competenze':      'Lingue & competenze',
-    /* FORMAZIONE */
-    'edu1-titolo': 'Dottorato di ricerca in Scienze del testo letterario e musicale',
-    'edu1-ente':   'Università degli Studi di Pavia — curriculum Musicologia',
-    'edu1-desc':   'Tesi discussa il 15 maggio 2025. Conferimento del titolo nell’aprile 2026.',
-    'edu2-titolo': 'Laurea Magistrale in Musicologia',
-    'edu2-ente':   'Università degli Studi di Pavia',
-    'edu2-desc':   'Tesi: Codes with Consequences. Ricezione, percezione e produzione della popular music nell\'epoca dello streaming.',
-    'edu3-titolo': 'Laurea Triennale in Musicologia',
-    'edu3-ente':   'Università degli Studi di Pavia',
-    /* POSIZIONI */
-    'pos1-titolo': 'Assegnista di ricerca',
-    'pos1-ente':   'Università Statale di Milano',
-    'pos1-desc':   'Progetto MAPSEM — Mappare la filiera della musica d\'intrattenimento nel "trentennio" in Italia a partire da fonti musicali a stampa. PNRR CHANGES – SPOKE 2, WP1.',
-    'pos2-titolo': 'Tutor universitario',
-    'pos2-ente':   'Università degli Studi di Pavia — Cremona',
-    'pos2-desc':   'Supporto ai corsi di Musiche popolari contemporanee, Etnomusicologia, Studi sui patrimoni musicali e Laboratorio di digitalizzazione. Docenti: Prof. Alessandro Bratus, Prof.ssa Ingrid Pustijanac.',
-    'pos3-titolo': 'Tutor universitario',
-    'pos3-ente':   'Università degli Studi di Pavia — Cremona',
-    'pos3-desc':   'Tutor nei corsi di analisi della canzone d\'autore; assistenza alla ricerca e alla didattica nella digitalizzazione, analisi e catalogazione dei fondi musicali.',
-    /* DIDATTICA */
-    'did1-titolo': 'Musiche Contemporanee',
-    'did1-ente':   'Università di Ferrara — SSD PEMM-01/C, 30 ore',
-    'did2-titolo': 'Tutor — Musica e Media: Storia e applicazioni',
-    'did2-ente':   'Università di Ferrara — MSc in Education, Communication and Digital Citizenship (LM-93), 15 crediti',
-    'did3-titolo': 'Linguaggi musicali della contemporaneità',
-    'did3-ente':   'Università di Parma — con workshop, 30 ore. A.A. 2023/24: 6 CFU affidati su 9 complessivi.',
-    'did4-titolo': 'Psicoacustica',
-    'did4-ente':   'Scuole Civiche di Milano – Fondazione Milano — COME/03, 12 ore. Bienni di Composizione e Musica per l\'Immagine.',
-    /* TAG PUBBLICAZIONI */
-    'tag-pr1': 'peer reviewed',
-    'tag-pr2': 'peer reviewed',
-    /* AFFILIAZIONI */
-    'aff1-desc': 'Associazione Internazionale per lo Studio della Popular Music — sezione italiana.',
-    'aff2-desc': 'Association of Internet Researchers — associazione internazionale per gli studi su internet e cultura digitale.',
-    'aff3-desc': 'Associazione per l\'Informatica Umanistica e la Cultura Digitale.',
-    'aff4-desc': 'Dialogic Approaches to Living Musics — gruppo di ricerca, Università di Pavia.',
-    'aff5-desc': 'Music Online Cultures Research Network — rete internazionale di ricerca sulle culture musicali online.',
-    'aff6-desc': 'Attività di ricerca e disseminazione nell\'ambito del workshop annuale di scrittura collettiva.',
-    /* FORMAZIONE COMPLEMENTARE */
-    'fc1-titolo': 'Digital Methods Winter School and Data Sprint 2024',
-    'fc1-desc':   'Partecipazione con completamento del programma, certificato e transcript.',
-    'fc2-titolo': 'Levi Campus — Seminari interdisciplinari per dottorandi',
-    'fc2-desc':   'Partecipazione in qualità di borsista (borsa di studio per l\'intero campus). Coordinatori: Roberto Calabretto (Univ. di Udine) e Massimo Privitera (Univ. di Palermo).',
-    'fc3-titolo': 'Winter School: RE/SpaceS — RE/generating Space through Sound',
-    'fc3-desc':   'Partecipazione attiva con moduli teorici, tutorial pratici, presentazioni artistiche e sessioni Q&A.',
-    /* COMPETENZE */
-    'lang1-nome':  'Italiano',
-    'lang1-liv':   'Madrelingua',
-    'lang2-liv':   'Proficient user',
-    'lang3-liv':   'Basic user',
-    'skill1-nome': 'DAW & Audio',
-    'skill1-liv':  'Produzione musicale',
-    'skill2-liv':  'Data viz, scraping, analisi',
-    'skill3-nome': 'Office & Strumenti',
-    /* FOOTER */
-    'footer-home': 'Home',
-  },
-
-  en: {
-    /* NAV */
-    'nav-logo':    'MZ // CURRICULUM VITAE',
-    'nav-back':    '← Home',
-    /* HERO */
-    'hero-tag':    'Curriculum Vitae — updated 2026',
-    'hero-ruolo':  'Postdoctoral researcher in musicology and platform studies.\nAdjunct lecturer · Universities of Ferrara and Parma.\nPhD in Literary and Musical Text Studies (UniPavia, 2025).',
-    'btn-pdf':     'Print / Save PDF',
-    /* SECTION LABELS */
-    'label-formazione':      'Education',
-    'label-posizioni':       'Academic positions',
-    'label-didattica':       'Teaching',
-    'label-pubblicazioni':   'Publications',
-    'label-conferenze':      'Conferences & presentations',
-    'label-affiliazioni':    'Affiliations & research networks',
-    'label-formazione-comp': 'Specialist training',
-    'label-competenze':      'Languages & skills',
-    /* EDUCATION */
-    'edu1-titolo': 'PhD in Literary and Musical Text Studies',
-    'edu1-ente':   'University of Pavia — Musicology curriculum',
-    'edu1-desc':   'Thesis defended on 15 May 2025. Degree conferred in April 2026.',
-    'edu2-titolo': 'MA in Musicology',
-    'edu2-ente':   'University of Pavia',
-    'edu2-desc':   'Thesis: Codes with Consequences. Reception, perception and production of popular music in the streaming era.',
-    'edu3-titolo': 'BA in Musicology',
-    'edu3-ente':   'University of Pavia',
-    /* POSITIONS */
-    'pos1-titolo': 'Research fellow',
-    'pos1-ente':   'University of Milan',
-    'pos1-desc':   'MAPSEM project — Mapping the entertainment music supply chain in Italy from printed musical sources. PNRR CHANGES – SPOKE 2, WP1.',
-    'pos2-titolo': 'Teaching assistant',
-    'pos2-ente':   'University of Pavia — Cremona',
-    'pos2-desc':   'Support for courses in Contemporary Popular Music, Ethnomusicology, Musical Heritage Studies and Phonographic Digitisation Laboratory. Supervisors: Prof. Alessandro Bratus, Prof. Ingrid Pustijanac.',
-    'pos3-titolo': 'Teaching assistant',
-    'pos3-ente':   'University of Pavia — Cremona',
-    'pos3-desc':   'Tutoring in popular music analysis courses; research and teaching support in digitisation, analysis and cataloguing of musical archives.',
-    /* TEACHING */
-    'did1-titolo': 'Contemporary Music',
-    'did1-ente':   'University of Ferrara — SSD PEMM-01/C, 30 hours',
-    'did2-titolo': 'Tutor — Music and Media: History and Applications',
-    'did2-ente':   'University of Ferrara — MSc in Education, Communication and Digital Citizenship (LM-93), 15 credits',
-    'did3-titolo': 'Musical Languages of Contemporary Culture',
-    'did3-ente':   'University of Parma — with workshop, 30 hours. 2023/24: 6 of the course’s 9 credits assigned.',
-    'did4-titolo': 'Psychoacoustics',
-    'did4-ente':   'Scuole Civiche di Milano – Fondazione Milano — COME/03, 12 hours. Composition and Music for Image programmes.',
-    /* PUB TAGS */
-    'tag-pr1': 'peer reviewed',
-    'tag-pr2': 'peer reviewed',
-    /* AFFILIATIONS */
-    'aff1-desc': 'International Association for the Study of Popular Music — Italian chapter.',
-    'aff2-desc': 'Association of Internet Researchers — international association for internet and digital culture studies.',
-    'aff3-desc': 'Italian Association for Digital Humanities and Digital Culture.',
-    'aff4-desc': 'Dialogic Approaches to Living Musics — research group, University of Pavia.',
-    'aff5-desc': 'Music Online Cultures Research Network — international research network on online musical cultures.',
-    'aff6-desc': 'Research and dissemination activities within the annual collective songwriting workshop.',
-    /* SPECIALIST TRAINING */
-    'fc1-titolo': 'Digital Methods Winter School and Data Sprint 2024',
-    'fc1-desc':   'Full programme completed with certificate and transcript obtained.',
-    'fc2-titolo': 'Levi Campus — Interdisciplinary Seminars for Doctoral Students',
-    'fc2-desc':   'Participation as scholarship holder (full scholarship for the entire campus). Coordinators: Roberto Calabretto (Univ. of Udine) and Massimo Privitera (Univ. of Palermo).',
-    'fc3-titolo': 'Winter School: RE/SpaceS — RE/generating Space through Sound',
-    'fc3-desc':   'Active participation including theoretical modules, practical tutorials, artistic presentations and Q&A sessions.',
-    /* SKILLS */
-    'lang1-nome':  'Italian',
-    'lang1-liv':   'Native speaker',
-    'lang2-liv':   'Proficient user',
-    'lang3-liv':   'Basic user',
-    'skill1-nome': 'DAW & Audio',
-    'skill1-liv':  'Music production',
-    'skill2-liv':  'Data viz, scraping, analysis',
-    'skill3-nome': 'Office & Tools',
-    /* FOOTER */
-    'footer-home': 'Home',
+  const requestedLanguage = new URLSearchParams(location.search).get("lang");
+  if (requestedLanguage === "en") location.replace("cv-en.html" + location.hash);
+  if (requestedLanguage === "it") {
+    try { localStorage.setItem("mz-lang", "it"); } catch {}
   }
-};
-
-/* ================================================
-  setLang(lang) — aggiorna tutti i testi della pagina
-  Non toccare questa funzione a meno che tu non
-  aggiunga nuovi elementi traducibili
-================================================ */
-function setLang(lang) {
-  const en = lang === "en";
-  const credits = (n) => `${n} ${en ? (n === 1 ? "credit" : "credits") : (n === 1 ? "credito" : "crediti")}`;
-  document.getElementById("nav-ascolti").textContent = en ? "[04] Things to listen to" : "[04] Cose da ascoltare";
-  document.getElementById("nav-ricerca").textContent = en ? "[02] Research" : "[02] Ricerca";
-  document.getElementById("nav-conferenze").textContent = en ? "[05] Conferences" : "[05] Conferenze";
-  document.getElementById("musau-online").textContent = en ? "Published online on 12 December 2024." : "Pubblicato online il 12 dicembre 2024.";
-  document.getElementById("musau-issue").textContent = en ? "Musicologica Austriaca, TikTok-Music-Cultures special issue (2025)." : "Musicologica Austriaca, fascicolo speciale TikTok-Music-Cultures (2025).";
-  // Mantieni le date originali per poter tornare all'italiano senza ricaricare.
-  const months = {gennaio:"January", febbraio:"February", marzo:"March", aprile:"April", maggio:"May",
-    giugno:"June", luglio:"July", agosto:"August", settembre:"September", ottobre:"October", novembre:"November", dicembre:"December"};
-  for (const date of document.querySelectorAll(".cv-anno")) {
-    date.dataset.original ??= date.innerHTML;
-    date.innerHTML = en ? date.dataset.original.replace(/\b[a-z]+(?= 20\d{2})/g, (word) => months[word] || word)
-      .replaceAll("A.A. ", "Academic year ").replaceAll("<br>Roma", "<br>Rome").replaceAll("<br>Lisbona", "<br>Lisbon").replaceAll("<br>Zurigo", "<br>Zurich").replaceAll("<br>Venezia", "<br>Venice").replaceAll("<br>Torino", "<br>Turin") : date.dataset.original;
-  }
-  const t = testi[lang];
-
-  /* Aggiorna tutti gli elementi con id presente in testi */
-  Object.keys(t).forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-
-    /* .hero-ruolo contiene \n — usa innerHTML con <br> */
-    if (id === 'hero-ruolo') {
-      el.innerHTML = t[id].replace(/\n/g, '<br>');
-    } else {
-      el.textContent = t[id];
-    }
-  });
-
-  /* Ripristina i badge e traduce le unità dopo avere aggiornato i titoli. */
-  const tagsMap = {
-    'edu1-titolo': { testo: t['edu1-titolo'], tag: lang === 'it' ? 'Eccellente con lode' : 'Excellent with honours', classe: '' },
-    'edu2-titolo': { testo: t['edu2-titolo'], tag: lang === 'it' ? '110/110 con lode' : '110/110 with honours',    classe: '' },
-    'edu3-titolo': { testo: t['edu3-titolo'], tag: '102/110',             classe: '' },
-    'did1-titolo': { testo: t['did1-titolo'], tag: credits(6),   classe: 'cv-tag-terra' },
-    'did2-titolo': { testo: t['did2-titolo'], tag: null },
-    'did3-titolo': { testo: t['did3-titolo'], tag: null },
-    'did4-titolo': { testo: t['did4-titolo'], tag: credits(1),   classe: 'cv-tag-terra' },
-    'fc1-titolo':  { testo: t['fc1-titolo'],  tag: credits(6),  classe: '' },
-    'fc2-titolo':  { testo: t['fc2-titolo'],  tag: lang === 'it' ? 'borsista' : 'scholarship', classe: '' },
-    'fc3-titolo':  { testo: t['fc3-titolo'],  tag: credits(2),  classe: '' },
-  };
-
-  Object.entries(tagsMap).forEach(([id, cfg]) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    if (cfg.tag) {
-      el.innerHTML = cfg.testo + ` <span class="cv-tag ${cfg.classe || ''}">${cfg.tag}</span>`;
-    } else {
-      el.textContent = cfg.testo;
-    }
-  });
-
-  /* Aggiorna stato bottoni lingua */
-  document.getElementById('btn-it').classList.toggle('active', lang === 'it');
-  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-
-  /* Aggiorna lang dell'html per accessibilità */
-  document.documentElement.lang = lang;
-
-  /* Salva la scelta in localStorage */
-  for (const button of document.querySelectorAll(".lang-btn")) button.setAttribute("aria-pressed", String(button.id === "btn-" + lang));
-  try { localStorage.setItem('mz-lang', lang); } catch {}
-  const url = new URL(location.href);
-  url.searchParams.set("lang", lang);
-  history.replaceState(null, "", url);
-}
-
-/* All'avvio: carica la lingua salvata o usa IT come default */
-let initialLanguage = new URLSearchParams(location.search).get("lang");
-try { initialLanguage ||= localStorage.getItem("mz-lang"); } catch {}
-setLang(initialLanguage === "en" ? "en" : "it");
-
 </script>
 
 </body>
