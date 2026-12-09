@@ -21,7 +21,7 @@
 </head>
 
 <body class="subpage">
-<div class="site-wrapper" data-design="material-digital"><header class="masthead"><a class="brand" href="index.html"><b>MZ</b><span>MATTIA ZANOTTI<br>MUSICOLOGO<br>RICERCATORE</span></a><nav class="nav-links" aria-label="Navigazione principale"><a href="index.html">[01] Home</a><a href="index.html#ricerca">[02] Ricerca</a><a href="cv.html" aria-current="page">[03] CV</a><a id="nav-ascolti" href="ascolti.html">[04] Cose da ascoltare</a><a href="mappa-conferenze.html">[05] Conferenze</a></nav></header>
+<div class="site-wrapper" data-design="material-digital"><header class="masthead"><a class="brand" href="index.html"><b>MZ</b><span>MATTIA ZANOTTI<br>MUSICOLOGO<br>RICERCATORE</span></a><nav class="nav-links" aria-label="Navigazione principale"><a href="index.html">[01] Home</a><a id="nav-ricerca" href="index.html#ricerca">[02] Ricerca</a><a href="cv.html" aria-current="page">[03] CV</a><a id="nav-ascolti" href="ascolti.html">[04] Cose da ascoltare</a><a id="nav-conferenze" href="mappa-conferenze.html">[05] Conferenze</a></nav></header>
 
   <!-- ================================================
     NAVIGAZIONE
@@ -35,11 +35,13 @@
       <!-- Switch lingua — onclick chiama setLang() definito in fondo -->
       <div class="lang-switch">
         <button class="lang-btn active" id="btn-it" onclick="setLang('it')">IT</button>
-        <div class="lang-sep"></div>
+        <div class="lang-sep" aria-hidden="true"></div>
         <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
       </div>
     </div>
   </nav>
+
+  <noscript><p>Il CV è disponibile in italiano. Enable JavaScript for the English version.</p></noscript>
 
   <!-- ================================================
     HERO
@@ -55,7 +57,7 @@
       </h1>
       <p class="hero-ruolo" id="hero-ruolo">
         Ricercatore postdottorale in musicologia e platform studies.<br>
-        Docente universitario a contratto · Università di Pavia, Ferrara, Parma.<br>
+        Docente universitario a contratto · Università di Ferrara e Parma.<br>
         Dottore di ricerca in Scienze del testo letterario e musicale (UniPavia, 2025).
       </p>
     </div>
@@ -74,7 +76,7 @@
       <div>
         <div class="cv-titolo" id="edu1-titolo">Dottorato di ricerca in Scienze del testo letterario e musicale <span class="cv-tag">Eccellente con lode</span></div>
         <div class="cv-ente" id="edu1-ente">Università degli Studi di Pavia — curriculum Musicologia</div>
-        <div class="cv-desc" id="edu1-desc">Tesi discussa il 15/05/2025. Cerimonia di conferimento aprile 2026.</div>
+        <div class="cv-desc" id="edu1-desc">Tesi discussa il 15 maggio 2025. Conferimento del titolo nell’aprile 2026.</div>
       </div>
     </div>
 
@@ -88,7 +90,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">–2019</div>
+      <div class="cv-anno">2019</div>
       <div>
         <div class="cv-titolo" id="edu3-titolo">Laurea Triennale in Musicologia <span class="cv-tag">102/110</span></div>
         <div class="cv-ente" id="edu3-ente">Università degli Studi di Pavia</div>
@@ -104,7 +106,7 @@
     <div class="sezione-label" id="label-posizioni">Posizioni accademiche</div>
 
     <div class="cv-item">
-      <div class="cv-anno">Nov 2024 –<br>Nov 2025</div>
+      <div class="cv-anno">novembre 2024 –<br>novembre 2025</div>
       <div>
         <div class="cv-titolo" id="pos1-titolo">Assegnista di ricerca</div>
         <div class="cv-ente" id="pos1-ente">Università Statale di Milano</div>
@@ -141,7 +143,7 @@
     <div class="cv-item">
       <div class="cv-anno">A.A. 2025/26</div>
       <div>
-        <div class="cv-titolo" id="did1-titolo">Musiche Contemporanee <span class="cv-tag cv-tag-terra">6 CFU</span></div>
+        <div class="cv-titolo" id="did1-titolo">Musiche Contemporanee <span class="cv-tag cv-tag-terra">6 crediti</span></div>
         <div class="cv-ente" id="did1-ente">Università di Ferrara — SSD PEMM-01/C, 30 ore</div>
       </div>
     </div>
@@ -150,14 +152,14 @@
       <div class="cv-anno">A.A. 2025/26</div>
       <div>
         <div class="cv-titolo" id="did2-titolo">Tutor — Musica e Media: Storia e applicazioni</div>
-        <div class="cv-ente" id="did2-ente">Università di Ferrara — MSc in Education, Communication and Digital Citizenship (LM-93), 15 ECTS</div>
+        <div class="cv-ente" id="did2-ente">Università di Ferrara — MSc in Education, Communication and Digital Citizenship (LM-93), 15 crediti</div>
       </div>
     </div>
 
     <div class="cv-item">
       <div class="cv-anno">A.A. 2025/26<br>A.A. 2023/24</div>
       <div>
-        <div class="cv-titolo" id="did3-titolo">Linguaggi musicali della contemporaneità <span class="cv-tag cv-tag-terra">9 CFU</span></div>
+        <div class="cv-titolo" id="did3-titolo">Linguaggi musicali della contemporaneità <span class="cv-tag cv-tag-terra">9 crediti</span></div>
         <div class="cv-ente" id="did3-ente">Università di Parma — SSD L-ART/07, 30 ore (con workshop)</div>
       </div>
     </div>
@@ -165,7 +167,7 @@
     <div class="cv-item">
       <div class="cv-anno">A.A. 2024/25<br>A.A. 2023/24<br>A.A. 2022/23</div>
       <div>
-        <div class="cv-titolo" id="did4-titolo">Psicoacustica <span class="cv-tag cv-tag-terra">1 CFA</span></div>
+        <div class="cv-titolo" id="did4-titolo">Psicoacustica <span class="cv-tag cv-tag-terra">1 credito</span></div>
         <div class="cv-ente" id="did4-ente">Scuole Civiche di Milano – Fondazione Milano — COME/03, 12 ore. Bienni di Composizione e Musica per l'Immagine.</div>
       </div>
     </div>
@@ -204,14 +206,15 @@
     </div>
 
     <div class="pub-item">
-      <div class="pub-autori">Zanotti, Mattia. 2024.</div>
+      <div class="pub-autori">Zanotti, Mattia. 2025.</div>
       <div class="pub-titolo">
         <a href="https://doi.org/10.71045/musau.2025.SI.21" target="_blank">
           Similarities and Divergences between Music Production and TikTok in the Memes Era.
         </a>
         <span class="pub-tag" id="tag-pr2">peer reviewed</span>
       </div>
-      <div class="pub-rivista">Musicologica Austriaca: Journal for Austrian Music Studies, December 12.</div>
+      <div class="pub-rivista" id="musau-issue">Musicologica Austriaca, fascicolo speciale TikTok-Music-Cultures (2025).</div>
+      <div class="pub-rivista" id="musau-online">Pubblicato online il 12 dicembre 2024.</div>
       <div class="pub-doi">DOI: 10.71045/musau.2025.SI.21</div>
     </div>
 
@@ -269,7 +272,7 @@
     <div class="sezione-label" id="label-conferenze">Conferenze & presentazioni</div>
 
     <div class="cv-item">
-      <div class="cv-anno">Mar 2026<br>Berkeley, USA</div>
+      <div class="cv-anno">7–8 marzo 2026<br>Berkeley, USA</div>
       <div>
         <div class="cv-titolo">Musical(?) Data: Digital Methods and Popular Music Studies</div>
         <div class="cv-ente">Clouds {} Streams // and Ground — University of California, Berkeley</div>
@@ -277,7 +280,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Gen 2026<br>Roma</div>
+      <div class="cv-anno">gennaio 2026<br>Roma</div>
       <div>
         <div class="cv-titolo">Mappare la filiera dell'intrattenimento musicale a partire dalla musica a stampa: il database MAPSEM</div>
         <div class="cv-ente" id="conf-changes">CHANGES PNRR — Mappe e scenari per il futuro del patrimonio culturale (con Prof. Corbella)</div>
@@ -285,7 +288,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Set 2025<br>Pisa</div>
+      <div class="cv-anno">settembre 2025<br>Pisa</div>
       <div>
         <div class="cv-titolo">Music on Paper, Music on Screen: Adaptations, Dance Music, Original Pieces and Cinema in the MAPSEM Database</div>
         <div class="cv-ente">FILMUSP — Music Publishing and Film, University of Pisa</div>
@@ -293,7 +296,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Giu 2025<br>Lisbona</div>
+      <div class="cv-anno">giugno 2025<br>Lisbona</div>
       <div>
         <div class="cv-titolo">What if the Musical Genre is no Longer Enough? Digital Methods for Investigating the Illusion of Categorisation</div>
         <div class="cv-ente" id="conf-mocren">MOCREN Conference 2025 — Nova Universidade de Lisboa (con Dott. Merlini Mattia)</div>
@@ -301,7 +304,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Giu 2025<br>Lisbona</div>
+      <div class="cv-anno">giugno 2025<br>Lisbona</div>
       <div>
         <div class="cv-titolo">Navigating Residual Media: Sheet Music Publishing and Early Twentieth Century Musical Entertainment through the Lenses of Digital Methods</div>
         <div class="cv-ente" id="conf-necs">NECS 2025 (con Prof. Corbella Maurizio)</div>
@@ -309,7 +312,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Giu 2025<br>Denver, USA</div>
+      <div class="cv-anno">giugno 2025<br>Denver, USA</div>
       <div>
         <div class="cv-titolo">Unpacking Micromaterials: A Digital Methods Approach to Analyzing Popular Music on Streaming Platforms</div>
         <div class="cv-ente">Changing Mediations of Music, Audio and Sound — University of Denver</div>
@@ -317,7 +320,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Giu 2025<br>Adelaide</div>
+      <div class="cv-anno">giugno 2025<br>Adelaide</div>
       <div>
         <div class="cv-titolo">A (new kind of) mediation: The rhetoric of music streaming platforms</div>
         <div class="cv-ente">Music and Mediation Conference — University of Adelaide</div>
@@ -325,7 +328,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Nov 2024<br>Zurigo</div>
+      <div class="cv-anno">novembre 2024<br>Zurigo</div>
       <div>
         <div class="cv-titolo">Spotify, Genres and the Illusion of Categorisation</div>
         <div class="cv-ente" id="conf-iaspmda">6° Convegno IASPM DA-CH (con Dott. Merlini Mattia)</div>
@@ -333,7 +336,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Nov 2024<br>Bologna</div>
+      <div class="cv-anno">novembre 2024<br>Bologna</div>
       <div>
         <div class="cv-titolo">Un approccio pratico (in)seguendo il medium: digital methods e popular music studies</div>
         <div class="cv-ente" id="conf-iaspmit">Convegno IASPM Italiana — La musica di ogni giorno, oggi</div>
@@ -341,7 +344,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Set 2024<br>Bologna</div>
+      <div class="cv-anno">settembre 2024<br>Bologna</div>
       <div>
         <div class="cv-titolo">Spo(t and iden)tify: metodi digitali, piattaforme e popular music</div>
         <div class="cv-ente" id="conf-studiculturali">Studi culturali in Italia</div>
@@ -349,7 +352,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Giu 2024<br>Cremona</div>
+      <div class="cv-anno">giugno 2024<br>Cremona</div>
       <div>
         <div class="cv-titolo">Micromaterialità della musica digitalizzata, metodologie e prospettive multipiattaforma</div>
         <div class="cv-ente" id="conf-dottorandi">Giornata dei dottorandi</div>
@@ -357,7 +360,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Mag 2024<br>Bologna</div>
+      <div class="cv-anno">maggio 2024<br>Bologna</div>
       <div>
         <div class="cv-titolo">Micromaterialità della musica digitalizzata: una prospettiva multipiattaforma</div>
         <div class="cv-ente">XXVIII Incontro dei Dottorati — Il Saggiatore Musicale</div>
@@ -365,7 +368,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Mar 2024<br>Cremona</div>
+      <div class="cv-anno">marzo 2024<br>Cremona</div>
       <div>
         <div class="cv-titolo">Trap: tra TikTok, Spotify e meme</div>
         <div class="cv-ente" id="conf-visionisonore">Visioni Sonore — Spring School</div>
@@ -373,7 +376,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Nov 2023<br>Udine</div>
+      <div class="cv-anno">novembre 2023<br>Udine</div>
       <div>
         <div class="cv-titolo">È l'ora di piangere? Un viaggio digitale tra tempo, spazio, meme, internet e piattaforme</div>
         <div class="cv-ente" id="conf-viaggi">Viaggi in musica — Giornata di studi</div>
@@ -381,7 +384,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Apr 2023<br>Cremona</div>
+      <div class="cv-anno">aprile 2023<br>Cremona</div>
       <div>
         <div class="cv-titolo">It's (a) Trap. Fotografia musicale di un genere (non solo musicale)</div>
         <div class="cv-ente">Musicology in Progress</div>
@@ -389,7 +392,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Feb 2023<br>Torino</div>
+      <div class="cv-anno">febbraio 2023<br>Torino</div>
       <div>
         <div class="cv-titolo">Spotify for Musicologists. Streaming, analisi, brani e playlist: una riflessione su e con Spotify</div>
         <div class="cv-ente" id="conf-giovani">Giovani_Fuoriclasse — IASPM-ITA</div>
@@ -397,7 +400,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Ott 2022<br>Seinäjoki</div>
+      <div class="cv-anno">ottobre 2022<br>Seinäjoki</div>
       <div>
         <div class="cv-titolo">Similarities and Divergences Between Music Production and TikTok in the Memes Era</div>
         <div class="cv-ente">Doctoral Seminar on the Cultural Study of Music</div>
@@ -405,7 +408,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Set 2022<br>Graz</div>
+      <div class="cv-anno">settembre 2022<br>Graz</div>
       <div>
         <div class="cv-titolo">Same songwriter, different dialogues: three encounters with Alberto Bianco</div>
         <div class="cv-ente">37th European Seminar in Ethnomusicology (ESEM)</div>
@@ -413,7 +416,7 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Mag 2022<br>Vienna</div>
+      <div class="cv-anno">maggio 2022<br>Vienna</div>
       <div>
         <div class="cv-titolo">Similarities and Divergences Between Music Production and TikTok in the Memes Era</div>
         <div class="cv-ente">TikTok–Music–Cultures — Università di Vienna</div>
@@ -497,16 +500,16 @@
     <div class="sezione-label" id="label-formazione-comp">Formazione complementare</div>
 
     <div class="cv-item">
-      <div class="cv-anno">Gen 2024<br>Amsterdam</div>
+      <div class="cv-anno">gennaio 2024<br>Amsterdam</div>
       <div>
-        <div class="cv-titolo" id="fc1-titolo">Digital Methods Winter School and Data Sprint 2024 <span class="cv-tag">6 ECTS</span></div>
+        <div class="cv-titolo" id="fc1-titolo">Digital Methods Winter School and Data Sprint 2024 <span class="cv-tag">6 crediti</span></div>
         <div class="cv-ente">University of Amsterdam — Digital Research Methods and the Investigative Turn</div>
         <div class="cv-desc" id="fc1-desc">Partecipazione con completamento del programma, certificato e transcript.</div>
       </div>
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Lug 2023<br>Venezia</div>
+      <div class="cv-anno">luglio 2023<br>Venezia</div>
       <div>
         <div class="cv-titolo" id="fc2-titolo">Levi Campus — Seminari interdisciplinari per dottorandi <span class="cv-tag">borsista</span></div>
         <div class="cv-ente">Fondazione Ugo e Olga Levi — 40 ore</div>
@@ -515,9 +518,9 @@
     </div>
 
     <div class="cv-item">
-      <div class="cv-anno">Ott 2020<br>online</div>
+      <div class="cv-anno">ottobre 2020<br>online</div>
       <div>
-        <div class="cv-titolo" id="fc3-titolo">Winter School: RE/SpaceS — RE/generating Space through Sound <span class="cv-tag">2 ECTS</span></div>
+        <div class="cv-titolo" id="fc3-titolo">Winter School: RE/SpaceS — RE/generating Space through Sound <span class="cv-tag">2 crediti</span></div>
         <div class="cv-ente">Università di Pavia — Coordinatore: Prof. Alessandro Bratus</div>
         <div class="cv-desc" id="fc3-desc">Partecipazione attiva con moduli teorici, tutorial pratici, presentazioni artistiche e sessioni Q&A.</div>
       </div>
@@ -578,7 +581,7 @@
       <a href="index.html" id="footer-home">Home</a>
       <a href="https://orcid.org/0000-0002-4154-3250/" target="_blank">ORCID</a>
       <a href="https://scholar.google.com/citations?hl=it&user=FXp7PnEAAAAJ/" target="_blank">Scholar</a>
-      <a href="mailto:mattia_zanotti@hotmail.it">Email</a>
+      <a href="mailto:zanottimattia00@gmail.com">Email</a>
     </div>
   </footer>
 
@@ -607,7 +610,7 @@ const testi = {
     'nav-back':    '← Home',
     /* HERO */
     'hero-tag':    'Curriculum Vitae — aggiornato 2026',
-    'hero-ruolo':  'Ricercatore postdottorale in musicologia e platform studies.\nDocente universitario a contratto · Università di Pavia, Ferrara, Parma.\nDottore di ricerca in Scienze del testo letterario e musicale (UniPavia, 2025).',
+    'hero-ruolo':  'Ricercatore postdottorale in musicologia e platform studies.\nDocente universitario a contratto · Università di Ferrara e Parma.\nDottore di ricerca in Scienze del testo letterario e musicale (UniPavia, 2025).',
     'btn-pdf':     'Stampa / Salva PDF',
     /* ETICHETTE SEZIONI */
     'label-formazione':      'Formazione',
@@ -621,7 +624,7 @@ const testi = {
     /* FORMAZIONE */
     'edu1-titolo': 'Dottorato di ricerca in Scienze del testo letterario e musicale',
     'edu1-ente':   'Università degli Studi di Pavia — curriculum Musicologia',
-    'edu1-desc':   'Tesi discussa il 15/05/2025. Cerimonia di conferimento aprile 2026.',
+    'edu1-desc':   'Tesi discussa il 15 maggio 2025. Conferimento del titolo nell’aprile 2026.',
     'edu2-titolo': 'Laurea Magistrale in Musicologia',
     'edu2-ente':   'Università degli Studi di Pavia',
     'edu2-desc':   'Tesi: Codes with Consequences. Ricezione, percezione e produzione della popular music nell\'epoca dello streaming.',
@@ -641,7 +644,7 @@ const testi = {
     'did1-titolo': 'Musiche Contemporanee',
     'did1-ente':   'Università di Ferrara — SSD PEMM-01/C, 30 ore',
     'did2-titolo': 'Tutor — Musica e Media: Storia e applicazioni',
-    'did2-ente':   'Università di Ferrara — MSc in Education, Communication and Digital Citizenship (LM-93), 15 ECTS',
+    'did2-ente':   'Università di Ferrara — MSc in Education, Communication and Digital Citizenship (LM-93), 15 crediti',
     'did3-titolo': 'Linguaggi musicali della contemporaneità',
     'did3-ente':   'Università di Parma — SSD L-ART/07, 30 ore (con workshop)',
     'did4-titolo': 'Psicoacustica',
@@ -682,7 +685,7 @@ const testi = {
     'nav-back':    '← Home',
     /* HERO */
     'hero-tag':    'Curriculum Vitae — updated 2026',
-    'hero-ruolo':  'Postdoctoral researcher in musicology and platform studies.\nAdjunct lecturer · University of Pavia, Ferrara, Parma.\nPhD in Literary and Musical Text Studies (UniPavia, 2025).',
+    'hero-ruolo':  'Postdoctoral researcher in musicology and platform studies.\nAdjunct lecturer · Universities of Ferrara and Parma.\nPhD in Literary and Musical Text Studies (UniPavia, 2025).',
     'btn-pdf':     'Print / Save PDF',
     /* SECTION LABELS */
     'label-formazione':      'Education',
@@ -696,7 +699,7 @@ const testi = {
     /* EDUCATION */
     'edu1-titolo': 'PhD in Literary and Musical Text Studies',
     'edu1-ente':   'University of Pavia — Musicology curriculum',
-    'edu1-desc':   'Thesis defended 15/05/2025. Degree ceremony April 2026.',
+    'edu1-desc':   'Thesis defended on 15 May 2025. Degree conferred in April 2026.',
     'edu2-titolo': 'MA in Musicology',
     'edu2-ente':   'University of Pavia',
     'edu2-desc':   'Thesis: Codes with Consequences. Reception, perception and production of popular music in the streaming era.',
@@ -716,7 +719,7 @@ const testi = {
     'did1-titolo': 'Contemporary Music',
     'did1-ente':   'University of Ferrara — SSD PEMM-01/C, 30 hours',
     'did2-titolo': 'Tutor — Music and Media: History and Applications',
-    'did2-ente':   'University of Ferrara — MSc in Education, Communication and Digital Citizenship (LM-93), 15 ECTS',
+    'did2-ente':   'University of Ferrara — MSc in Education, Communication and Digital Citizenship (LM-93), 15 credits',
     'did3-titolo': 'Musical Languages of Contemporary Culture',
     'did3-ente':   'University of Parma — SSD L-ART/07, 30 hours (with workshop)',
     'did4-titolo': 'Psychoacoustics',
@@ -758,8 +761,21 @@ const testi = {
   aggiunga nuovi elementi traducibili
 ================================================ */
 function setLang(lang) {
-  // Solo navigazione: i contenuti del CV restano invariati.
-  document.getElementById("nav-ascolti").textContent = lang === "it" ? "[04] Cose da ascoltare" : "[04] Things to listen to";
+  const en = lang === "en";
+  const credits = (n) => `${n} ${en ? (n === 1 ? "credit" : "credits") : (n === 1 ? "credito" : "crediti")}`;
+  document.getElementById("nav-ascolti").textContent = en ? "[04] Things to listen to" : "[04] Cose da ascoltare";
+  document.getElementById("nav-ricerca").textContent = en ? "[02] Research" : "[02] Ricerca";
+  document.getElementById("nav-conferenze").textContent = en ? "[05] Conferences" : "[05] Conferenze";
+  document.getElementById("musau-online").textContent = en ? "Published online on 12 December 2024." : "Pubblicato online il 12 dicembre 2024.";
+  document.getElementById("musau-issue").textContent = en ? "Musicologica Austriaca, TikTok-Music-Cultures special issue (2025)." : "Musicologica Austriaca, fascicolo speciale TikTok-Music-Cultures (2025).";
+  // Mantieni le date originali per poter tornare all'italiano senza ricaricare.
+  const months = {gennaio:"January", febbraio:"February", marzo:"March", aprile:"April", maggio:"May",
+    giugno:"June", luglio:"July", agosto:"August", settembre:"September", ottobre:"October", novembre:"November", dicembre:"December"};
+  for (const date of document.querySelectorAll(".cv-anno")) {
+    date.dataset.original ??= date.innerHTML;
+    date.innerHTML = en ? date.dataset.original.replace(/\b[a-z]+(?= 20\d{2})/g, (word) => months[word] || word)
+      .replaceAll("A.A. ", "Academic year ").replaceAll("<br>Roma", "<br>Rome").replaceAll("<br>Lisbona", "<br>Lisbon").replaceAll("<br>Zurigo", "<br>Zurich").replaceAll("<br>Venezia", "<br>Venice").replaceAll("<br>Torino", "<br>Turin") : date.dataset.original;
+  }
   const t = testi[lang];
 
   /* Aggiorna tutti gli elementi con id presente in testi */
@@ -775,22 +791,18 @@ function setLang(lang) {
     }
   });
 
-  /* Aggiorna i tag con span dentro cv-titolo
-     (i tag hanno testo fisso come "6 CFU" — non tradotti,
-      ma i titoli che li contengono vengono riscritti via
-      textContent che rimuove gli span figli).
-      Soluzione: riapplica gli span dopo la traduzione. */
+  /* Ripristina i badge e traduce le unità dopo avere aggiornato i titoli. */
   const tagsMap = {
-    'edu1-titolo': { testo: t['edu1-titolo'], tag: 'Eccellente con lode', classe: '' },
-    'edu2-titolo': { testo: t['edu2-titolo'], tag: '110/110 con lode',    classe: '' },
+    'edu1-titolo': { testo: t['edu1-titolo'], tag: lang === 'it' ? 'Eccellente con lode' : 'Excellent with honours', classe: '' },
+    'edu2-titolo': { testo: t['edu2-titolo'], tag: lang === 'it' ? '110/110 con lode' : '110/110 with honours',    classe: '' },
     'edu3-titolo': { testo: t['edu3-titolo'], tag: '102/110',             classe: '' },
-    'did1-titolo': { testo: t['did1-titolo'], tag: '6 CFU',   classe: 'cv-tag-terra' },
+    'did1-titolo': { testo: t['did1-titolo'], tag: credits(6),   classe: 'cv-tag-terra' },
     'did2-titolo': { testo: t['did2-titolo'], tag: null },
-    'did3-titolo': { testo: t['did3-titolo'], tag: '9 CFU',   classe: 'cv-tag-terra' },
-    'did4-titolo': { testo: t['did4-titolo'], tag: '1 CFA',   classe: 'cv-tag-terra' },
-    'fc1-titolo':  { testo: t['fc1-titolo'],  tag: '6 ECTS',  classe: '' },
+    'did3-titolo': { testo: t['did3-titolo'], tag: credits(9),   classe: 'cv-tag-terra' },
+    'did4-titolo': { testo: t['did4-titolo'], tag: credits(1),   classe: 'cv-tag-terra' },
+    'fc1-titolo':  { testo: t['fc1-titolo'],  tag: credits(6),  classe: '' },
     'fc2-titolo':  { testo: t['fc2-titolo'],  tag: lang === 'it' ? 'borsista' : 'scholarship', classe: '' },
-    'fc3-titolo':  { testo: t['fc3-titolo'],  tag: '2 ECTS',  classe: '' },
+    'fc3-titolo':  { testo: t['fc3-titolo'],  tag: credits(2),  classe: '' },
   };
 
   Object.entries(tagsMap).forEach(([id, cfg]) => {
@@ -811,12 +823,17 @@ function setLang(lang) {
   document.documentElement.lang = lang;
 
   /* Salva la scelta in localStorage */
-  localStorage.setItem('mz-lang', lang);
+  for (const button of document.querySelectorAll(".lang-btn")) button.setAttribute("aria-pressed", String(button.id === "btn-" + lang));
+  try { localStorage.setItem('mz-lang', lang); } catch {}
+  const url = new URL(location.href);
+  url.searchParams.set("lang", lang);
+  history.replaceState(null, "", url);
 }
 
 /* All'avvio: carica la lingua salvata o usa IT come default */
-const langSalvata = localStorage.getItem('mz-lang') || 'it';
-setLang(langSalvata);
+let initialLanguage = new URLSearchParams(location.search).get("lang");
+try { initialLanguage ||= localStorage.getItem("mz-lang"); } catch {}
+setLang(initialLanguage === "en" ? "en" : "it");
 
 </script>
 
