@@ -3,7 +3,7 @@
  * Carica i contenuti, cambia lingua e collega mappa e ricerca.
  * Per modificare i testi usa content/site.json, non questo file.
  */
-import { header, footer, body, local, ui, validate } from "./render.mjs?v=13";
+import { header, footer, body, local, ui, validate } from "./render.mjs?v=14";
 import { mountThesisTables, thesisIntro, thesisTitle } from "./thesis.mjs?v=7";
 const page = document.body.dataset.page;
 const params = new URLSearchParams(location.search);
@@ -68,7 +68,7 @@ function show() {
   document.querySelectorAll("a[href]").forEach((a) => {
     const href = a.getAttribute("href");
     if (
-      /^(index|ascolti|eventi|PODCAST|mappa-conferenze|tesi)\.html/.test(href) ||
+      /^(index|cv|ascolti|eventi|PODCAST|mappa-conferenze|tesi)\.html/.test(href) ||
       href.startsWith("https://aittamz.github.io/MAPSEM/")
     ) {
       const u = new URL(href, location.href);

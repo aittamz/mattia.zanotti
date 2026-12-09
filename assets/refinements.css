@@ -955,3 +955,10 @@ button:disabled {
   .nav-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; }
   .nav-links a { min-width: 0; }
 }
+
+/* I due percorsi di ricerca sono il primo blocco dopo l'apertura. */
+.academic-research .altro-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.academic-research .altro-card { min-width: 0; }
+@media (max-width: 640px) {
+  .academic-research .altro-griglia { grid-template-columns: minmax(0, 1fr); }
+}

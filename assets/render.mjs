@@ -164,7 +164,7 @@ export function body(d, lang, page) {
   throw new Error("Pagina sconosciuta: " + page);
 }
 
-/** HOME: presentazione, pubblicazioni, progetti e mappa. */
+/** HOME: presentazione, ricerca, pubblicazioni e progetti. */
 function renderHome(d, lang) {
   const t = ui(lang),
     v = (x) => text(x, lang);
@@ -202,19 +202,21 @@ function renderHome(d, lang) {
         </div>
       </div>
     </section>
-    <nav class="index-grid" aria-label="${t.index}">
-      ${[
-        ["#ricerca", t.research, t.researchTopics],
-        ["#progetti", t.projects, t.projectTopics],
-        ["eventi.html", t.events, t.eventTopics],
-        ["ascolti.html", t.listening, t.listeningTopics],
-      ]
-        .map(
-          ([url, title, desc], i) =>
-            `<a href="${url}"><b>${title} <small>(0${i + 1})</small></b><span>${lines(desc, lang)}</span><i aria-hidden="true">↗</i></a>`,
-        )
-        .join("")}
-    </nav>
+    <!-- I due percorsi di ricerca vengono prima del profilo e della bibliografia. -->
+    <section class="altro-sezione academic-research" id="ricerca">
+      <h2 class="sezione-label">${t.research}</h2>
+      <div class="altro-griglia">
+        <article class="altro-card">
+          <h3 class="altro-titolo"><a href="tesi.html">${thesisTitle[lang]} ↗</a></h3>
+          <p class="altro-desc">${lang === "it" ? "Dottorato, Università di Pavia (2025). Figure, reti e dati da esplorare, dalla trap a Sanremo su Spotify, TikTok e YouTube." : "PhD, University of Pavia (2025). Explore figures, networks and data from trap to Sanremo across Spotify, TikTok and YouTube."}</p>
+        </article>
+        <article class="altro-card">
+          <h3 class="altro-titolo"><a href="https://aittamz.github.io/MAPSEM/">MAPSEM ↗</a></h3>
+          <p class="altro-desc">${lang === "it" ? "Atlante della musica d’intrattenimento a stampa in Italia (1924–1958). Ho contribuito al database, ai metadati e alle visualizzazioni nel progetto PNRR CHANGES." : "An atlas of printed entertainment music in Italy (1924–1958). I contributed to the database, metadata and visualisations within PNRR CHANGES."}</p>
+          <a href="https://doi.org/10.5281/zenodo.19107893">${lang === "it" ? "Dataset su Zenodo" : "Dataset on Zenodo"} ↗</a>
+        </article>
+      </div>
+    </section>
     <section class="intro">
       <span>${t.between}</span>
       <p>${v(d.home.intro)}</p>
@@ -222,7 +224,7 @@ function renderHome(d, lang) {
     </section>
     ${local(d.home.news, lang) ? /* HTML */ `<aside class="news-strip"><span class="news-label">${t.news} ↗</span><span>${v(d.home.news)}</span></aside>` : ""}
     <div class="due-colonne">
-      <section class="colonna" id="ricerca">
+      <section class="colonna" id="pubblicazioni">
         <h2 class="sezione-label">${t.publications}</h2>
         ${d.publications
           .map(
@@ -236,15 +238,12 @@ function renderHome(d, lang) {
           .join("")}
       </section>
       <section class="colonna" id="progetti">
-        <h2 class="sezione-label">${t.active}</h2>
-        <!-- La tesi ha una pagina propria con indice e tabelle dei dati. -->
-        <article class="progetto">
-          <div>
-            <h3 class="progetto-nome"><a href="tesi.html">${thesisTitle[lang]} <span aria-hidden="true">↗</span></a></h3>
-            <p class="progetto-sub">Università di Pavia · 2025</p>
-          </div>
-        </article>
-        ${d.projects
+        <h2 class="sezione-label">${lang === "it" ? "Conferenze e progetti" : "Conferences and projects"}</h2>
+        <article class="progetto"><div>
+          <h3 class="progetto-nome"><a href="mappa-conferenze.html">${t.conferences} ↗</a></h3>
+          <p class="progetto-sub">${lang === "it" ? "Presentazioni, convegni e mappa degli interventi." : "Talks, conferences and a map of presentations."}</p>
+        </div></article>
+        ${d.projects.filter((project) => project.title !== "MAPSEM")
           .map(
             (p) =>
               /* HTML */ `<article class="progetto">
@@ -280,8 +279,7 @@ function renderHome(d, lang) {
           <p class="altro-desc">${v(d.home.newsletter)}</p>
         </article>
       </div>
-    </section>
-    ${mapPanel(lang, true)}`;
+    </section>`;
 }
 
 /** ASCOLTI: album, playlist e podcast. I dati si modificano nel JSON. */
